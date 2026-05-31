@@ -1,0 +1,28 @@
+{
+  "name": "maintainer-kit",
+  "version": "0.1.0",
+  "description": "Open-source toolkit that helps maintainers triage issues, summarize PRs, draft release notes, and onboard contributors faster.",
+  "type": "module",
+  "bin": {
+    "maintainer-kit": "./src/cli.js",
+    "mk": "./src/cli.js"
+  },
+  "scripts": {
+    "demo": "node src/cli.js demo",
+    "test": "node --test",
+    "doctor": "node src/cli.js doctor ."
+  },
+  "keywords": [
+    "open-source",
+    "maintainers",
+    "triage",
+    "release-notes",
+    "github",
+    "cli"
+  ],
+  "author": "FORGAMES224488",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
