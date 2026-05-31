@@ -45,6 +45,12 @@ Analyze a bug report:
 node src/cli.js issue examples/issue-bug.md
 ```
 
+Return machine-readable JSON:
+
+```sh
+node src/cli.js issue examples/issue-bug.md --json
+```
+
 Analyze a pull request:
 
 ```sh
@@ -69,6 +75,8 @@ Generate contributor onboarding guidance:
 node src/cli.js onboard .
 ```
 
+Every analysis command supports `--json`, which makes Maintainer Kit easier to use in GitHub Actions, dashboards, and custom maintainer automation.
+
 ## Example Output
 
 ```md
@@ -91,8 +99,7 @@ Ask for a small sample file and exact app version before debugging.
 
 ## Roadmap
 
-- GitHub Actions integration
-- JSON output for automation
+- GitHub Actions integration examples
 - Optional OpenAI-powered summarization mode
 - Configurable label rules
 - Maintainer dashboard report

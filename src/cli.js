@@ -17,22 +17,29 @@ import {
   formatReleaseNotes
 } from "./format.js";
 
-const [, , command, target] = process.argv;
+const args = process.argv.slice(2);
+const json = args.includes("--json");
+const positional = args.filter((arg) => arg !== "--json");
+const [command, target] = positional;
 
 function help() {
   return `Maintainer Kit
 
 Usage:
   node src/cli.js demo
-  node src/cli.js issue <file>
-  node src/cli.js pr <file>
-  node src/cli.js release <file>
-  node src/cli.js doctor <repo-path>
-  node src/cli.js onboard <repo-path>
+  node src/cli.js issue <file> [--json]
+  node src/cli.js pr <file> [--json]
+  node src/cli.js release <file> [--json]
+  node src/cli.js doctor <repo-path> [--json]
+  node src/cli.js onboard <repo-path> [--json]
 
 Short alias after npm link:
   mk issue examples/issue-bug.md
 `;
+}
+
+function outputResult(result, formatter) {
+  return json ? JSON.stringify(result, null, 2) : formatter(result);
 }
 
 function readTextFile(path) {
@@ -74,19 +81,19 @@ try {
       output = runDemo();
       break;
     case "issue":
-      output = formatIssueReport(analyzeIssue(readTextFile(target)));
+      output = outputResult(analyzeIssue(readTextFile(target)), formatIssueReport);
       break;
     case "pr":
-      output = formatPullRequestReport(analyzePullRequest(readTextFile(target)));
+      output = outputResult(analyzePullRequest(readTextFile(target)), formatPullRequestReport);
       break;
     case "release":
-      output = formatReleaseNotes(draftReleaseNotes(readTextFile(target)));
+      output = outputResult(draftReleaseNotes(readTextFile(target)), formatReleaseNotes);
       break;
     case "doctor":
-      output = formatDoctor(doctorRepository(repoPath(target)));
+      output = outputResult(doctorRepository(repoPath(target)), formatDoctor);
       break;
     case "onboard":
-      output = formatOnboarding(buildOnboardingGuide(repoPath(target)));
+      output = outputResult(buildOnboardingGuide(repoPath(target)), formatOnboarding);
       break;
     case undefined:
     case "help":

@@ -1,6 +1,6 @@
 {
   "name": "maintainer-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Open-source toolkit that helps maintainers triage issues, summarize PRs, draft release notes, and onboard contributors faster.",
   "type": "module",
   "bin": {
